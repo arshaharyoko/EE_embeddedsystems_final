@@ -1,0 +1,17 @@
+#!/bin/sh
+# Stand-in for macOS `codesign`, used only by scripts/ios/build.sh.
+#
+# After writing the asset manifest into a Mach-O binary, dx re-runs
+# `codesign --force --sign - <binary>` (an ad-hoc signature). Linux has no
+# codesign, so that step would fail the build. It is safe to skip: `xtool install`
+# re-signs the whole .app with your development certificate and provisioning
+# profile before it goes onto the device.
+#
+# If `rcodesign` (cargo install apple-codesign) is on PATH, use it to make a
+# real ad-hoc signature instead of skipping.
+if command -v rcodesign >/dev/null 2>&1; then
+    for last; do :; done
+    exec rcodesign sign "$last"
+fi
+echo "codesign shim: skipping ad-hoc signature of '$*' (xtool will sign the app)" >&2
+exit 0

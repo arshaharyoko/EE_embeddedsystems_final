@@ -1,0 +1,203 @@
+title: Sleep Optimizer
+views:
+  - title: Bedroom
+    path: bedroom
+    icon: mdi:bed
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Climate
+            icon: mdi:thermostat
+          - type: thermostat
+            entity: climate.sleep_optimizer_bedroom
+            name: Bedroom
+            features:
+              - type: climate-hvac-modes
+                hvac_modes:
+                  - false
+                  - cool
+                  - dry
+                  - fan_only
+                  - auto
+              - type: climate-swing-modes
+                style: dropdown
+            grid_options:
+              columns: full
+          - type: tile
+            entity: sensor.sleep_optimizer_room_humidity
+            name: Humidity
+          - type: tile
+            entity: sensor.sleep_optimizer_ac_command
+            name: AC set to
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Temperature
+            icon: mdi:chart-line
+          - type: history-graph
+            hours_to_show: 12
+            entities:
+              - entity: sensor.sleep_optimizer_room_temperature
+                name: Room
+              - entity: sensor.sleep_optimizer_target_temperature
+                name: Setpoint
+              - entity: sensor.sleep_optimizer_ac_command
+                name: AC command
+              - entity: sensor.sleep_optimizer_outdoor_temperature_bmkg
+                name: Outdoor
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Curtain
+            icon: mdi:curtains
+          - type: tile
+            entity: cover.sleep_optimizer_curtain
+            name: Curtain
+            features:
+              - type: cover-open-close
+              - type: cover-position
+            grid_options:
+              columns: full
+          - type: heading
+            heading: Outside (BMKG)
+            icon: mdi:weather-partly-cloudy
+          - type: tile
+            entity: sensor.sleep_optimizer_weather_bmkg
+            name: Weather
+          - type: tile
+            entity: sensor.sleep_optimizer_outdoor_temperature_bmkg
+            name: Temperature
+      - type: grid
+        cards:
+          - type: heading
+            heading: Smart wake
+            icon: mdi:alarm
+          - type: tile
+            entity: text.sleep_optimizer_alarm_time
+            name: Alarm
+          - type: tile
+            entity: switch.sleep_optimizer_smart_wake
+            name: Smart wake
+          - type: tile
+            entity: sensor.sleep_optimizer_smart_wake_state
+            name: Status
+          - type: tile
+            entity: button.sleep_optimizer_dismiss_wake
+            name: Dismiss
+            icon: mdi:alarm-off
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.sleep_optimizer_dismiss_wake
+          - type: tile
+            entity: number.sleep_optimizer_wake_window
+            name: Wake window
+            features:
+              - type: numeric-input
+                style: buttons
+            grid_options:
+              columns: full
+          - type: tile
+            entity: number.sleep_optimizer_wake_temperature
+            name: Wake temperature
+            features:
+              - type: numeric-input
+                style: buttons
+            grid_options:
+              columns: full
+          - type: tile
+            entity: select.sleep_optimizer_when_wake_temperature_is_reached
+            name: After wake
+            features:
+              - type: select-options
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Sleep
+            icon: mdi:sleep
+          - type: tile
+            entity: sensor.sleep_optimizer_sleep_state
+            name: Sleep state
+            icon: mdi:bed
+          - type: tile
+            entity: sensor.sleep_optimizer_restlessness_10_min_average
+            name: Movement now
+            icon: mdi:run
+            vertical: false
+            features_position: bottom
+          - type: tile
+            entity: sensor.sleep_optimizer_restlessness_activity
+            name: Restlessness (10 min)
+            icon: mdi:chart-bell-curve
+            vertical: false
+            features_position: bottom
+          - type: tile
+            entity: sensor.sleep_optimizer_setpoint_offset_tuner
+            name: AC adjustment
+            icon: mdi:thermometer-auto
+          - type: history-graph
+            title: Sleep stages
+            hours_to_show: 12
+            entities:
+              - entity: sensor.sleep_optimizer_sleep_state
+                name: Stage
+          - type: history-graph
+            title: Movement
+            hours_to_show: 12
+            entities:
+              - entity: sensor.sleep_optimizer_restlessness_epoch
+                name: Per reading
+              - entity: sensor.sleep_optimizer_restlessness
+                name: 10-min average
+      - type: grid
+        cards:
+          - type: heading
+            heading: PID & PWM
+            icon: mdi:sine-wave
+          - type: tile
+            entity: sensor.sleep_optimizer_cooling_demand
+            name: Cooling demand (PID)
+            icon: mdi:snowflake-thermometer
+          - type: gauge
+            entity: sensor.sleep_optimizer_blower_pwm_duty
+            name: Blower PWM duty
+            min: 0
+            max: 50
+            needle: true
+          - type: tile
+            entity: switch.sleep_optimizer_blower_manual_demo
+            name: Manual (demo)
+            features:
+              - type: toggle
+          - type: tile
+            entity: number.sleep_optimizer_blower_manual_duty
+            name: Duty
+            features:
+              - type: numeric-input
+                style: slider
+          - type: tile
+            entity: number.sleep_optimizer_blower_pwm_frequency
+            name: Frequency
+            features:
+              - type: numeric-input
+                style: buttons
+          - type: history-graph
+            title: Room vs. cooling effort
+            hours_to_show: 1
+            entities:
+              - entity: sensor.sleep_optimizer_room_temperature
+                name: Room
+              - entity: sensor.sleep_optimizer_cooling_demand
+                name: Demand
+              - entity: sensor.sleep_optimizer_blower_pwm_duty
+                name: Blower duty
+

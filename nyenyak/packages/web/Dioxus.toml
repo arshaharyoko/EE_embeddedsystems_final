@@ -1,0 +1,10 @@
+[application]
+
+[web]
+pre_compress = false
+
+[web.app]
+title = "Nyenyak"
+
+[web.wasm_opt]
+level = "z"

@@ -1,0 +1,98 @@
+(footprint "BLX-A Clip-On Fuse Holder"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 12.5 3 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "a9e0b009-6b60-4f13-ac8d-23924a9fd13e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "BLX-A Clip-On Fuse Holder"
+		(at 12.5 4.5 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "7e118d7a-597d-412f-bcf2-53a02e94bda7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "96fb04c3-37ed-4c51-8232-5a14d8d9a8cc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "385e5e80-4b43-45e4-83dd-0255b2c02c57")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start 0 0)
+		(end 25 9)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "b8be7c5a-ab41-4b96-938f-b2d83139bb02")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 12.5 6 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "9ecac7d0-e8cb-46ec-b446-a2813401de0f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 1 4.5 90)
+		(size 2.54 1.27)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f97b16c0-b69e-407a-81df-a41e5b38b30b")
+	)
+	(pad "2" thru_hole rect
+		(at 24 4.5 90)
+		(size 2.54 1.27)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1346efa4-ded8-4e8a-87aa-51a99112ee7d")
+	)
+	(embedded_fonts no)
+)

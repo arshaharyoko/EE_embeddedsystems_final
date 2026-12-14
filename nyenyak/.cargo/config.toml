@@ -1,0 +1,4 @@
+# iOS device builds from a Linux host. The path is relative to the workspace root.
+# The script finds the iPhoneOS SDK that xtool extracted (see scripts/ios/).
+[target.aarch64-apple-ios]
+linker = "scripts/ios/linker.sh"
